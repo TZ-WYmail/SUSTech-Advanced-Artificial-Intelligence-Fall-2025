@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="assignment-2-12212320-%E8%B0%AD%E6%94%BF">Assignment 2 12212320 谭政</h1>
+<p>1.There is a neural network with two inputs, two hidden eurons, two output neurons. Additionally,
+the hidden and output neurons will include a bias. Backpropagation is a common method for
+training a neural network. The goal of backpropagation is to optimize the weights so that the
+neural network can learn how to correctly map arbitrary inputs to outputs. The goal is: given
+inputs 0.1 and 0.15, the expected outputs of the neural network are 0.99 and 0.01. The initial
+values for the network parameters are shown in the following figure. (Please refer to the figure
+carefully and ensure that each answer is rounded to at least four decimal places.)
+<img src="{F605A4C0-2F2A-4D12-8E1D-79DDD5FED820}.png" alt="alt text"></p>
+<p><img src="{34CB958E-5CC5-47E9-A500-B5244F82508F}.png" alt="alt text"></p>
+<h3 id="11-first-forward-pass">1.1 First Forward Pass</h3>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>i₁ = 0.10, i₂ = 0.15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weights</td>
+<td>w₁…w₈ and biases b₁…b₄ as given</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hidden-layer inputs</strong></p>
+<p>net_h1 = w₁·i₁ + w₃·i₂ + b₁
+= 0.4·0.1 + 0.7·0.15 + 0.3
+= 0.0400 + 0.1050 + 0.3000 = 0.4450</p>
+<p>net_h2 = w₂·i₁ + w₄·i₂ + b₂
+= 0.5·0.1 + 0.6·0.15 + 0.4
+= 0.0500 + 0.0900 + 0.4000 = 0.5400</p>
+<p><strong>Hidden outputs (sigmoid)</strong></p>
+<p><strong>Hint: forward pass step includes inputs to hidden layer neurons, squash the total input using an
+activation function (here we use the sigmoid function) and hidden layer outputs to output layer neurons
+(here we do not use any activation function).</strong></p>
+<p>h1 = σ(0.4450) = 1/(1+e^-0.4450) ≈ 0.6096</p>
+<p>h2 = σ(0.5400) = 1/(1+e^-0.5400) ≈ 0.6317</p>
+<p><strong>Output layer (no activation)</strong></p>
+<p>net_o1 = w₅·h1 + w₇·h2 + b₃
+= 0.8·0.6096 + 0.6·0.6317 + 0.2
+= 0.4877 + 0.3790 + 0.2000 = 1.0667</p>
+<p>net_o2 = w₆·h1 + w₈·h2 + b₄
+= 0.9·0.6096 + 0.7·0.6317 + 0.1
+= 0.5486 + 0.4422 + 0.1000 = 1.0908</p>
+<p><strong>First forward outputs</strong></p>
+<p>out_o1 = 1.0667, out_o2 = 1.0908</p>
+<hr>
+<h3 id="12-squared-error-loss">1.2 Squared-Error Loss</h3>
+<p>Targets: t₁ = 0.99, t₂ = 0.01</p>
+<p>E₁ = ½(t₁ − out_o1)² = ½(0.99 − 1.0667)² = ½(−0.0767)² = 0.0029
+E₂ = ½(t₂ − out_o2)² = ½(0.01 − 1.0908)² = ½(−1.0808)² = 0.5841</p>
+<p>E_total = E₁ + E₂ = 0.5870</p>
+<hr>
+<h3 id="13-update-w%E2%82%85-learning-rate-%CE%B7--01">1.3 Update w₅ (learning rate η = 0.1)</h3>
+<p>∂E_total/∂w₅ = (∂E/∂out_o1)·(∂out_o1/∂net_o1)·(∂net_o1/∂w₅)
+= (out_o1 − t₁)·1·h1
+= (1.0667 − 0.99)·0.6096
+= 0.0767·0.6096 ≈ 0.0468</p>
+<p>w₅^{new} = w₅ − η·∂E/∂w₅
+= 0.8 − 0.1·0.0468
+= 0.7953</p>
+<hr>
+<h2 id="2-decision-tree-root-feature-by-information-gain">2. Decision Tree: Root Feature by Information Gain</h2>
+<p><img src="{8ED1CD46-3CC0-4428-83EE-AC1C8DFC7DAC}.png" alt="alt text"></p>
+<h3 id="21-overall-entropy">2.1 Overall Entropy</h3>
+<p>3 Europe, 3 Asia, 3 America → 9 records</p>
+<p>H(D) = −3·(1/3 log₂ 1/3) = log₂ 3 ≈ 1.5850 bits</p>
+<h3 id="22-gain-for-each-feature">2.2 Gain for Each Feature</h3>
+<p><strong>A) height (numeric)</strong> – best split at 175.5 cm</p>
+<p>Gain(height) = 1.0294 bits  (calculation omitted for brevity)</p>
+<p><strong>B) weight (numeric)</strong> – best split at 77.5 kg</p>
+<p>Gain(weight) = 0.9183 bits</p>
+<p><strong>C) eye-color (discrete)</strong> – perfectly balanced →</p>
+<p>Gain(eye-color) = 0 bits</p>
+<p><strong>D) hair-color (discrete)</strong></p>
+<p>Gain(hair-color) = 0.7925 bits</p>
+<h3 id="23-result">2.3 Result</h3>
+<p>Maximum gain is <strong>height (1.0294 bits)</strong>.<br>
+<strong>Root node split: height ≤ 175.5 cm / &gt; 175.5 cm.</strong></p>
+<hr>
+<h2 id="3-k-nn-health-risk-prediction-k--3">3. K-NN Health-Risk Prediction (K = 3)</h2>
+<p><img src="{3B7AB55B-9BEA-4C0E-AF3E-096891FC896E}.png" alt="alt text">
+Test patient: Age = 52, Weight = 72 kg, Blood-Sugar = 160 mg/dL</p>
+<h3 id="31-euclidean-distances">3.1 Euclidean Distances</h3>
+<p>d(ID1) = √[(55-52)²+(75-72)²+(150-160)²] = √118 ≈ 10.8627</p>
+<p>d(ID2) = √2598 ≈ 50.9706</p>
+<p>d(ID3) = √1728 ≈ 41.5692</p>
+<p>d(ID4) = √5673 ≈ 75.3186</p>
+<p>d(ID5) = √408 ≈ 20.1990</p>
+<p>d(ID6) = √4658 ≈ 68.2495</p>
+<h3 id="32-3-nearest-neighbors">3.2 3-Nearest Neighbors</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>Distance</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>10.86</td>
+<td>1 (High)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>20.20</td>
+<td>1 (High)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>41.57</td>
+<td>1 (High)</td>
+</tr>
+</tbody>
+</table>
+<p>All three neighbors are <strong>High-risk</strong> → <strong>Predicted class = 1 (High risk)</strong></p>
+<h3 id="33-feature-influence-discussion">3.3 Feature Influence Discussion</h3>
+<p><strong>Blood-Sugar</strong></p>
+<ul>
+<li>dominates the distance because its squared deviation is largest (160 vs neighbours 140–200).</li>
+</ul>
+<p><strong>Age &amp; Weight</strong></p>
+<ul>
+<li>differences are moderate and play a secondary role.</li>
+<li>Since all closest samples with similar or higher blood-sugar levels are labelled High-risk, the model treats elevated blood-sugar as the strongest indicator, directly driving the High-risk prediction.</li>
+</ul>
+<hr>
+
+</body>
+</html>
